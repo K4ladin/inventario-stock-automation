@@ -21,27 +21,32 @@ El proyecto resuelve el mismo caso de negocio mediante dos arquitecturas complem
 
 ## Estructura del Proyecto
 
-  `init_db.py`: Crea la base de datos SQLite (`inventario_test.db`) con las tablas `inventario`, `despachos_central` y `quiebres_stock`, cargando un catálogo inicial de prueba.
-  `main.py`: Levanta el servidor REST local (`POST /webhook/pedido` y `GET /estado`), ejecuta la lógica transaccional y actualiza el reporte Excel tras cada operación.
-  `exportar_excel.py`: Exporta las tres tablas relacionales a un libro multi-pestaña (`Inventario_Operaciones.xlsx`) con formato y ajuste automático de columnas usando `openpyxl`.
-  `make_blueprint_stock.json`: Blueprint exportado del escenario equivalente construido en Make.
+* `init_db.py`: Crea la base de datos SQLite (`inventario_test.db`) con las tablas `inventario`, `despachos_central` y `quiebres_stock`, cargando un catálogo inicial de prueba.
+* `main.py`: Levanta el servidor REST local (`POST /webhook/pedido` y `GET /estado`), ejecuta la lógica transaccional y actualiza el reporte Excel tras cada operación.
+* `exportar_excel.py`: Exporta las tres tablas relacionales a un libro multi-pestaña (`Inventario_Operaciones.xlsx`) con formato y ajuste automático de columnas usando `openpyxl`.
+* `make_blueprint_stock.json`: Blueprint exportado del escenario equivalente construido en Make.
 
 ---
 
 ## Cómo Ejecutar la Versión en Python
-1.  Instalar la dependencia para exportación a Excel:  
+* 1.  Instalar la dependencia para exportación a Excel:  
+
   pip install openpyxl
 
-2. Inicializar la base de datos de prueba: 
+* 2. Inicializar la base de datos de prueba: 
+
   python init_db.py
 
-3. Iniciar el servidor HTTP local (puerto 8000):
+* 3. Iniciar el servidor HTTP local (puerto 8000):
+
   python main.py
 
-4. Enviar un pedido de prueba desde otra terminal (PowerShell):
-  $body = '{"order_id":"ORD-88412","created_at":"2026-12-01T14:22:10Z","customer":{"name":"Martina Martinez","email":"martina.martinez@email.com","province":"Buenos Aires"},"items":[{"sku":"COCHE-TRAVEL-NEG","qty":1,"unit_price":420000},{"sku":"SILLA-AUTO-GRIS","qty":2,"unit_price":310000}],"payment_status":"approved"}'
+* 4. Enviar un pedido de prueba desde otra terminal (PowerShell):
 
-  Invoke-RestMethod -Uri "[http://127.0.0.1:8000/webhook/pedido](http://127.0.0.1:8000/webhook/pedido)" -Method Post -ContentType "application/json" -Body $body
+$body = '{"order_id":"ORD-88412","created_at":"2026-12-01T14:22:10Z","customer":{"name":"Martina Martinez","email":"martina.martinez@email.com","province":"Buenos Aires"},"items":[{"sku":"COCHE-TRAVEL-NEG","qty":1,"unit_price":420000},{"sku":"SILLA-AUTO-GRIS","qty":2,"unit_price":310000}],"payment_status":"approved"}'
 
-5. Consultar el estado actual de inventario, despachos y quiebres:
+Invoke-RestMethod -Uri "[http://127.0.0.1:8000/webhook/pedido](http://127.0.0.1:8000/webhook/pedido)" -Method Post -ContentType "application/json" -Body $body
+
+* 5. Consultar el estado actual de inventario, despachos y quiebres:
+
   Invoke-RestMethod -Uri "[http://127.0.0.1:8000/estado](http://127.0.0.1:8000/estado)" -Method Get | ConvertTo-Json -Depth 4#
